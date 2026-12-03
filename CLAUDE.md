@@ -156,6 +156,18 @@ review only in conversation.**
     ratio or angle.** For an ellipse's degree: *measure it the long way (length), measure it the
     short way (width), divide width by length — it is the ellipse compared to itself, nothing
     external is involved.*
+  - **"WE'RE NOT DOING MATH — SHOW AND DEMONSTRATE VISUALLY." His words, 2026-12-02**, and the
+    retention evidence behind it is the strongest on this course. After 7.5 weeks he scored **1 of
+    3** on a retention check. **The one he kept was the one he had reasoned out himself and stated
+    in his own words** (*"there is not frame in between 6 and 7"*). **The two he lost were both
+    arithmetic Claude had handed him** — the 1·3·5·7 spacing rule and the volume percentage.
+    **A derivation he performs survives; a derivation he is shown does not.** So: demonstrate, don't
+    derive. Show two pictures side by side rather than an equation. **And make the test a drawing** —
+    whether the sheet comes out right, never whether he can state a number.
+  - **The client's suggested-reply box hands him the answer to any short question Claude asks** — he
+    flagged it 2026-12-02 (*"if i tab after your question i'll always get it right"*). Same
+    contamination as revealing a target before a diagnostic, but done by the interface. **Never test
+    with a question that has a short retrievable answer.** A drawing cannot be autocompleted.
   - **When he cannot yet see a target, give a MECHANICAL procedure instead of a concept.** He built
     three gauges and all three were wrong (lengths wandering up to 62%) because "five ellipses of
     equal length at rising degrees" is a concept. *"Draw one straight line, copy-paste it four
