@@ -1,0 +1,83 @@
+<!doctype html><meta charset=utf-8><title>T3-02 — bounce 09</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;font:14px/1.55 ui-sans-serif,system-ui,sans-serif;padding:20px;
+  background:#15171c;color:#e8e6e3}
+h1{font-size:16px;margin:0 0 3px}h1 span{color:#8b93a1;font-weight:400;font-size:13px}
+h2{font-size:13px;margin:20px 0 4px;color:#cdd3dc}
+.wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;max-width:1200px}
+.stage{background:#fff;border-radius:8px;overflow:hidden;flex:1 1 520px;min-width:300px}
+.stage img{display:block;width:100%}
+.side{flex:0 1 360px;min-width:280px}
+.ctl{display:flex;gap:7px;align-items:center;margin:10px 0;flex-wrap:wrap}
+button{background:#272b33;color:inherit;border:1px solid #39404b;border-radius:6px;
+  padding:5px 11px;cursor:pointer;font:inherit}
+button:hover{background:#333843}button.on{background:#9fe1cb;color:#15171c;border-color:#9fe1cb}
+input[type=range]{width:100%}
+.tl{display:flex;gap:2px;margin:8px 0}
+.tl i{flex:1;height:22px;border-radius:3px;background:#272b33;font-style:normal;font-size:9px;
+  display:flex;align-items:center;justify-content:center;color:#6b7280;cursor:pointer}
+.tl i.k{background:#3b4250;color:#cdd3dc}.tl i.cur{outline:2px solid #9fe1cb;outline-offset:-2px}
+table{border-collapse:collapse;width:100%;font-size:12px;margin-top:3px}
+td,th{padding:3px 5px;text-align:right;border-bottom:1px solid #272b33}
+th{color:#8b93a1;font-weight:500}td:first-child,th:first-child{text-align:left}
+.bar{height:9px;border-radius:2px;background:#9fe1cb;display:block}
+.bar.bad{background:#e8975a}.b{color:#e8975a}.k{color:#9fe1cb}
+p{color:#8b93a1;font-size:12.5px;margin:8px 0 0}
+code{background:#272b33;padding:1px 4px;border-radius:3px;font-size:11.5px}
+</style>
+<h1>T3-02 &mdash; bounce 09 <span>&middot; 24 fps &middot; 21 frames (0.875 s) &middot; 10 drawings on <code>Freehand</code></span></h1>
+<div class=wrap>
+ <div class=stage><img id=f src=bounce0000.png></div>
+ <div class=side>
+  <div class=ctl><button id=play class=on>&#10074;&#10074; Pause</button>
+   <button id=prev>&#9664;</button><button id=next>&#9654;</button>
+   <span id=lbl style="color:#8b93a1;font-variant-numeric:tabular-nums"></span></div>
+  <input type=range id=scrub min=0 max=20 value=0>
+  <div class=ctl><button data-fps=24 class="on fps">24</button><button data-fps=12 class=fps>12</button>
+   <button data-fps=6 class=fps>6</button><button data-fps=2 class=fps>2</button>
+   <span style="color:#8b93a1;font-size:12px">fps</span></div>
+  <div class=tl id=tl></div>
+  <p>Shaded = a drawing; plain = a held frame.</p>
+
+  <h2>Sideways speed &mdash; should be constant</h2>
+  <table><tr><th>interval</th><th>hold</th><th>&Delta;x</th><th>px/frame</th><th></th></tr><tr><td>f0&rarr;f2</td><td>2</td><td>81.7</td><td>40.85</td><td style="width:70px"><span class="bar" style="width:91%"></span></td></tr><tr><td>f2&rarr;f4</td><td>2</td><td>89.8</td><td>44.91</td><td style="width:70px"><span class="bar" style="width:100%"></span></td></tr><tr><td>f4&rarr;f6</td><td>2</td><td>83.0</td><td>41.50</td><td style="width:70px"><span class="bar" style="width:92%"></span></td></tr><tr><td>f6&rarr;f8</td><td>2</td><td>63.0</td><td class=b>31.48</td><td style="width:70px"><span class="bar bad" style="width:70%"></span></td></tr><tr><td>f8&rarr;f11</td><td>3</td><td>117.5</td><td>39.18</td><td style="width:70px"><span class="bar" style="width:87%"></span></td></tr><tr><td>f11&rarr;f15</td><td>4</td><td>168.1</td><td>42.01</td><td style="width:70px"><span class="bar" style="width:94%"></span></td></tr><tr><td>f15&rarr;f16</td><td>1</td><td>40.1</td><td>40.09</td><td style="width:70px"><span class="bar" style="width:89%"></span></td></tr><tr><td>f16&rarr;f18</td><td>2</td><td>80.2</td><td>40.12</td><td style="width:70px"><span class="bar" style="width:89%"></span></td></tr><tr><td>f18&rarr;f20</td><td>2</td><td>81.4</td><td>40.72</td><td style="width:70px"><span class="bar" style="width:91%"></span></td></tr></table>
+  <p>Gravity pulls down, not across, so &Delta;x per frame should not change.
+  Eight intervals sit at <span class=k>39&ndash;45</span> (a spread of 1.15&times;).
+  <span class=b>f6&rarr;f8 is 31.5</span> &mdash; and f6 is the most stretched drawing in the file.</p>
+
+  <h2>Ball vs the spacing guide</h2>
+  <table><tr><th>frame</th><th>ball x</th><th>guide x</th><th>offset</th><th>h/w</th></tr><tr><td>f0</td><td>198.4</td><td>199.2</td><td>-0.8</td><td>1.15</td></tr><tr><td>f2</td><td>280.1</td><td>300.9</td><td>-20.8</td><td>1.08</td></tr><tr><td>f4</td><td>369.9</td><td>388.7</td><td>-18.8</td><td>1.28</td></tr><tr><td>f6</td><td>452.9</td><td>472.8</td><td>-19.9</td><td class=b>1.91</td></tr><tr><td>f8</td><td>515.9</td><td>521.1</td><td>-5.2</td><td>1.33</td></tr><tr><td>f11</td><td>633.4</td><td>636.7</td><td>-3.3</td><td>1.23</td></tr><tr><td>f15</td><td>801.5</td><td>798.6</td><td>+2.9</td><td>1.11</td></tr><tr><td>f16</td><td>841.6</td><td>879.3</td><td class=b>-37.7</td><td>1.16</td></tr><tr><td>f18</td><td>921.8</td><td>1027.8</td><td class=b>-106.0</td><td>1.31</td></tr><tr><td>f20</td><td>1003.2</td><td>1157.0</td><td class=b>-153.8</td><td>1.05</td></tr></table>
+  <p>The yellow dots on the ground line are the spacing guide. Offset is the ink centroid
+  minus the dot. A centroid is the middle of the <em>ink</em>, so a stretched drawing reads
+  short &mdash; which is why f6 needs reading with care rather than trusting the number.</p>
+ </div>
+</div>
+<script>
+const N=21,KEYS=[0, 2, 4, 6, 8, 11, 15, 16, 18, 20];
+const f=document.getElementById('f'),lbl=document.getElementById('lbl'),
+      scrub=document.getElementById('scrub'),tl=document.getElementById('tl'),
+      playB=document.getElementById('play');
+const src=n=>'bounce'+String(n).padStart(4,'0')+'.png';
+let i=0,fps=24,timer=null;
+for(let n=0;n<N;n++){const im=new Image();im.src=src(n);
+  const e=document.createElement('i');e.textContent=n;
+  if(KEYS.includes(n))e.className='k';e.onclick=()=>{stop();show(n)};tl.appendChild(e)}
+function show(n){i=(n+N)%N;f.src=src(i);scrub.value=i;
+  lbl.textContent='frame '+String(i).padStart(2,'0')+(KEYS.includes(i)?' \u25c6':'');
+  [...tl.children].forEach((e,x)=>e.classList.toggle('cur',x===i))}
+function run(){stop();timer=setInterval(()=>show(i+1),1000/fps);
+  playB.textContent='\u275a\u275a Pause';playB.classList.add('on')}
+function stop(){if(timer)clearInterval(timer);timer=null;
+  playB.textContent='\u25b6 Play';playB.classList.remove('on')}
+playB.onclick=()=>timer?stop():run();
+document.getElementById('prev').onclick=()=>{stop();show(i-1)};
+document.getElementById('next').onclick=()=>{stop();show(i+1)};
+scrub.oninput=e=>{stop();show(+e.target.value)};
+document.querySelectorAll('.fps').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.fps').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');fps=+b.dataset.fps;if(timer)run()});
+addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();timer?stop():run()}
+  if(e.key==='ArrowLeft'){stop();show(i-1)}if(e.key==='ArrowRight'){stop();show(i+1)}});
+show(0);run();
+</script>
